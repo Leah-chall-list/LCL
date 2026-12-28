@@ -12,9 +12,14 @@ export default {
         </main>
         <main v-else class="page-roulette">
             <div class="sidebar">
-                <p class="type-label-md" style="color: #aaa">
-                    Shameless copy of the Extreme Demon Roulette by <a href="https://matcool.github.io/extreme-demon-roulette/" target="_blank">matcool</a>.
-                </p>
+                <div class="roulette-credits">
+                    <p class="type-label-md">
+                        Shameless copy of the Extreme Demon Roulette
+                    </p>
+                    <a href="https://matcool.github.io/extreme-demon-roulette/" target="_blank" rel="noopener">
+                        matcool
+                    </a>
+                </div>
                 <form class="options">
                     <div class="check">
                         <input type="checkbox" id="main" value="Main List" v-model="useMainList">
@@ -24,13 +29,13 @@ export default {
                         <input type="checkbox" id="extended" value="Extended List" v-model="useExtendedList">
                         <label for="extended">Extended List</label>
                     </div>
-                    <Btn @click.native.prevent="onStart">{{ levels.length === 0 ? 'Start' : 'Restart'}}</Btn>
+                    <Btn class="roulette-start" @click.native.prevent="onStart">{{ levels.length === 0 ? 'Start' : 'Restart'}}</Btn>
                 </form>
-                <p class="type-label-md" style="color: #aaa">
+                <p class="save-status type-label-md">
                     The roulette saves automatically.
                 </p>
                 <form class="save">
-                    <p>Manual Load/Save</p>
+                    <p class="type-label-lg">Manual Load/Save</p>
                     <div class="btns">
                         <Btn @click.native.prevent="onImport">Import</Btn>
                         <Btn :disabled="!isActive" @click.native.prevent="onExport">Export</Btn>
@@ -42,13 +47,13 @@ export default {
                     <template v-if="levels.length > 0">
                         <!-- Completed Levels -->
                         <div class="level" v-for="(level, i) in levels.slice(0, progression.length)">
-                            <a :href="level.video" class="video">
+                            <a :href="level.video" target="_blank" rel="noopener" class="video">
                                 <img :src="getThumbnailFromId(getYoutubeIdFromUrl(level.video))" alt="">
                             </a>
                             <div class="meta">
                                 <p>#{{ level.rank }}</p>
                                 <h2>{{ level.name }}</h2>
-                                <p style="color: #00b54b; font-weight: 700">{{ progression[i] }}%</p>
+                                <p class="completed-percent">{{ progression[i] }}%</p>
                             </div>
                         </div>
                         <!-- Current Level -->
@@ -83,7 +88,7 @@ export default {
                                 <div class="meta">
                                     <p>#{{ level.rank }}</p>
                                     <h2>{{ level.name }}</h2>
-                                    <p style="color: #d50000; font-weight: 700">{{ currentPercentage + 2 + i }}%</p>
+                                    <p class="failed-percent">{{ currentPercentage + 2 + i }}%</p>
                                 </div>
                             </div>
                         </template>
