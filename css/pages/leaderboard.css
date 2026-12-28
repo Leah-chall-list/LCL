@@ -4,11 +4,12 @@
 .page-leaderboard {
     height: 100%;
     display: grid;
-    grid-template-columns: minmax(24rem, 2fr) 3fr;
+    grid-template-columns: minmax(22rem, 2fr) 3fr;
     grid-template-rows: max-content 1fr;
-    column-gap: 2rem;
-    max-width: 80rem;
+    column-gap: 1.25rem;
+    max-width: 78rem;
     margin: 0 auto;
+    padding: 1.25rem 0;
 }
 .page-leaderboard > div {
     overflow-y: auto;
@@ -21,69 +22,207 @@
     padding: 1rem;
     background-color: var(--color-error);
     color: var(--color-on-error);
+    border-radius: 0.75rem;
 }
 .page-leaderboard .board-container,
 .page-leaderboard .player-container {
     grid-row: 2;
-    padding-block: 2rem;
+    padding-block: 0;
 }
 .page-leaderboard .board-container {
-    padding-inline: 1rem;
+    padding-inline: 0;
 }
 .page-leaderboard .board {
     table-layout: auto;
     display: block;
     width: 100%;
 }
-.page-leaderboard .board .rank {
-    padding-block: 1rem;
-    text-align: end;
-}
-.page-leaderboard .board .total {
-    padding: 1rem;
-    text-align: end;
-}
 .page-leaderboard .board .user {
     width: 100%;
+    display: block;
+    padding-block: 0.25rem;
 }
 .page-leaderboard .board .user button {
-    background-color: var(--color-background);
+    width: 100%;
+    min-height: 72px;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 6.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-surface);
     color: var(--color-on-background);
-    border: none;
-    border-radius: 0.5rem;
-    padding: 1rem;
-    text-align: start;
-    word-break: normal;
-    overflow-wrap: anywhere;
+    border: 1px solid var(--color-surface-border);
+    border-radius: 0.75rem;
+    padding: 0.75rem 0.8rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 .page-leaderboard .board .user button:hover {
     background-color: var(--color-background-hover);
     color: var(--color-on-background-hover);
-    cursor: pointer;
+    transform: translateX(3px);
 }
 .page-leaderboard .board .user.active button {
     background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 22px rgba(231, 84, 128, 0.18);
+}
+.page-leaderboard .board .rank {
+    display: block;
+    min-width: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+}
+.page-leaderboard .board .user-name {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.25;
+}
+.page-leaderboard .board .total {
+    display: block;
+    min-width: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+.page-leaderboard .board .rank::before,
+.page-leaderboard .board .rank::after,
+.page-leaderboard .board .user-name::before,
+.page-leaderboard .board .user-name::after,
+.page-leaderboard .board .total::before,
+.page-leaderboard .board .total::after {
+    content: none;
+    display: none;
+}
+.page-leaderboard .board .top-three .rank {
+    color: var(--color-primary);
+}
+.page-leaderboard .board .active .top-three .rank {
     color: var(--color-on-primary);
 }
 .page-leaderboard .player {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    padding-right: 2rem;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+}
+.page-leaderboard .player-header {
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-surface-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 24px rgba(20, 20, 30, 0.05);
+}
+.page-leaderboard .player-header h1 {
+    font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.12;
+}
+.page-leaderboard .player-header h1::before,
+.page-leaderboard .player-header h1::after {
+    content: none;
+    display: none;
+}
+.page-leaderboard .player-rank {
+    color: var(--color-primary);
+    font-weight: 700;
+    line-height: 1.35;
+}
+.page-leaderboard .player-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+.page-leaderboard .player-total span {
+    opacity: 0.7;
+}
+.page-leaderboard .player-total strong {
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+}
+.page-leaderboard .achievement-section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-surface-border);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.25rem 1rem;
+}
+.page-leaderboard .achievement-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.page-leaderboard .achievement-heading h2 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+.page-leaderboard .achievement-heading h2::before,
+.page-leaderboard .achievement-heading h2::after {
+    content: none;
+    display: none;
+}
+.page-leaderboard .achievement-heading span {
+    min-width: 2.25rem;
+    height: 2.25rem;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 700;
 }
 .page-leaderboard .player .table {
     table-layout: fixed;
+    width: 100%;
 }
 .page-leaderboard .player .table tr td:not(:last-child) {
-    padding-right: 2rem;
+    padding-right: 1rem;
+}
+.page-leaderboard .player .table tr {
+    border-bottom: 1px solid var(--color-surface-border);
+}
+.page-leaderboard .player .table tr:last-child {
+    border-bottom: 0;
 }
 .page-leaderboard .player .table p,
 .page-leaderboard .player .table a {
-    padding-block: 1rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding-block: 0.35rem;
+    line-height: 1.35;
+}
+.page-leaderboard .player .table p::before,
+.page-leaderboard .player .table p::after,
+.page-leaderboard .player .table a::before,
+.page-leaderboard .player .table a::after {
+    content: none;
+    display: none;
 }
 .page-leaderboard .player .table .rank p,
 .page-leaderboard .player .table .score p {
     text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.page-leaderboard .player .table .rank {
+    width: 4.25rem;
+}
+.page-leaderboard .player .table .score {
+    width: 8.5rem;
 }
 .page-leaderboard .player .table .level {
     width: 100%;
