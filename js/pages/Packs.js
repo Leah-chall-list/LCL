@@ -45,14 +45,14 @@ export default {
                                         <li v-if="!pack.levels.length" class="level-empty">
                                             Add this pack’s levels in its JSON file under <code>data/packs/</code>.
                                         </li>
-                                        <li v-for="level in pack.levels" :key="level" class="level-item">
+                                        <li v-for="level in pack.levels" :key="level.id" class="level-item">
                                             <label>
                                                 <input
                                                     type="checkbox"
                                                     :checked="isComplete(tier.name, pack.name, level)"
                                                     @change="toggleLevel(tier.name, pack.name, level)"
                                                 >
-                                                <span>{{ level }}</span>
+                                                <span>{{ level.name }}</span>
                                             </label>
                                         </li>
                                     </ul>
@@ -86,7 +86,11 @@ export default {
                     ...tier,
                     packs: tier.packs.filter((pack) =>
                         pack.name.toLowerCase().includes(query) ||
-                        pack.levels.some((level) => level.toLowerCase().includes(query)),
+                        pack.levels.some(
+                            (level) =>
+                                level.name.toLowerCase().includes(query) ||
+                                level.id.toLowerCase().includes(query),
+                        ),
                     ),
                 }))
                 .filter((tier) => tier.packs.length > 0);
@@ -111,7 +115,19 @@ export default {
                             }
                             return {
                                 name: pack.Name,
-                                levels: pack.Levels,
+                                levels: await Promise.all(
+                                    pack.Levels.map(async (reference) => {
+                                        const id = normalizeLevelReference(reference);
+                                        const level = await fetchJson(
+                                            `/data/${encodeURIComponent(id)}.json`,
+                                            `Level "${reference}" in pack "${pack.Name}"`,
+                                        );
+                                        if (!level || typeof level.name !== 'string') {
+                                            throw new Error(`Level "${reference}" has an invalid format.`);
+                                        }
+                                        return { id, name: level.name };
+                                    }),
+                                ),
                             };
                         }),
                     ),
@@ -154,7 +170,7 @@ export default {
             return JSON.stringify([tierName, packName, level]);
         },
         isComplete(tierName, packName, level) {
-            return this.completed[this.levelKey(tierName, packName, level)] === true;
+            return this.completed[this.levelKey(tierName, packName, level.id)] === true;
         },
         completedCount(tierName, pack) {
             return pack.levels.filter((level) => this.isComplete(tierName, pack.name, level)).length;
@@ -167,7 +183,7 @@ export default {
         toggleLevel(tierName, packName, level) {
             if (this.progressError) return;
 
-            const key = this.levelKey(tierName, packName, level);
+            const key = this.levelKey(tierName, packName, level.id);
             const previousValue = this.completed[key] === true;
             this.completed[key] = !previousValue;
             try {
@@ -195,8 +211,15 @@ function isValidPack(pack) {
         pack &&
         typeof pack.Name === 'string' &&
         Array.isArray(pack.Levels) &&
-        pack.Levels.every((level) => typeof level === 'string')
+        pack.Levels.every((level) => normalizeLevelReference(level) !== null)
     );
+}
+
+function normalizeLevelReference(reference) {
+    if (typeof reference !== 'string') return null;
+    const id = reference.endsWith('.json') ? reference.slice(0, -5) : reference;
+    if (!id || id === '.' || id === '..' || /[\\/]/.test(id)) return null;
+    return id;
 }
 
 async function fetchJson(path, label) {

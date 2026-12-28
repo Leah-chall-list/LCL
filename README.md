@@ -34,8 +34,9 @@ How do I add records to the list?
 
 How do I customize the Packs tab?
 
-- Each pack has its own JSON file in `data/packs/`, with a `Name` and a `Levels` array.
-  For example: `{ "Name": "My Pack", "Levels": ["First Level", "Second Level"] }`.
+- Each pack has its own JSON file in `data/packs/`, with a `Name` and a `Levels` array
+  containing names of level JSON files in `data/` (without the `.json` extension).
+  For example: `{ "Name": "My Pack", "Levels": ["Flurb"] }` loads `data/Flurb.json`.
 - Add the pack file's name (without `.json`) to the right tier's `packs` array in
   `data/packs/_list.json`. Set each tier's `name` and header `color` there too.
 - `_list.json` is just the tier index; it is not displayed as a pack.
