@@ -94,11 +94,7 @@ export default {
     },
     async mounted() {
         try {
-            const response = await fetch('/data/packs/_list.json');
-            if (!response.ok) {
-                throw new Error(`Pack index could not be loaded (HTTP ${response.status}).`);
-            }
-            const index = await response.json();
+            const index = await fetchJson('/data/packs/_list.json', 'Pack index');
             if (!Array.isArray(index.tiers) || !index.tiers.every(isValidTier)) {
                 throw new Error('Packs could not be loaded: check the format of data/packs/_list.json.');
             }
@@ -108,11 +104,8 @@ export default {
                     color: tier.color,
                     packs: await Promise.all(
                         tier.packs.map(async (file) => {
-                            const packResponse = await fetch(`/data/packs/${file}.json`);
-                            if (!packResponse.ok) {
-                                throw new Error(`Pack "${file}" could not be loaded (HTTP ${packResponse.status}).`);
-                            }
-                            const pack = await packResponse.json();
+                            const path = `/data/packs/${file}.json`;
+                            const pack = await fetchJson(path, `Pack "${file}"`);
                             if (!isValidPack(pack)) {
                                 throw new Error(`Pack "${file}" has an invalid format.`);
                             }
@@ -204,4 +197,26 @@ function isValidPack(pack) {
         Array.isArray(pack.Levels) &&
         pack.Levels.every((level) => typeof level === 'string')
     );
+}
+
+async function fetchJson(path, label) {
+    let response;
+    try {
+        response = await fetch(path);
+    } catch (error) {
+        throw new Error(`${label} request failed for ${path}: ${error.message}`);
+    }
+
+    if (!response.ok) {
+        throw new Error(`${label} could not be loaded from ${path} (HTTP ${response.status}).`);
+    }
+
+    try {
+        return await response.json();
+    } catch {
+        const contentType = response.headers.get('content-type') || 'unknown content type';
+        throw new Error(
+            `${label} at ${path} returned invalid JSON (${contentType}). Check that the pack data files are deployed at this path.`,
+        );
+    }
 }

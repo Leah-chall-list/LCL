@@ -1,46 +1,14 @@
 {
     "tiers": [
         {
-            "name": "Iron",
-            "color": "#b9a9b2",
-            "packs": [
-                "3-pack-i",
-                "aeronautics-trio",
-                "anime-pack-i",
-                "aredl-affiliates-i",
-                "aredl-memes-pack-i",
-                "awesomeme360-pack",
-                "beginner-rgb-pack"
-            ]
-        },
-        {
             "name": "Gold",
             "color": "#e9a641",
-            "packs": [
-                "1-6-pack-i",
-                "air-pack",
-                "anxiety-pack",
-                "apocalyptic-trilogy",
-                "aredl-affiliates-ii",
-                "aredl-ranks-2023-i",
-                "aredl-ranks-2024-i"
-            ]
+            "packs": ["1-6-pack-i"]
         },
         {
             "name": "Ruby",
             "color": "#e84b5d",
-            "packs": [
-                "3-pack-ii",
-                "1-0-pack"
-            ]
-        },
-        {
-            "name": "Sapphire",
-            "color": "#4b5bd7",
-            "packs": [
-                "cube-pack-iii",
-                "ditched-machines-family-tree-ii"
-            ]
+            "packs": ["1-0-pack"]
         }
     ]
 }
