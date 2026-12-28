@@ -1,3 +1,5 @@
+import { store } from '../main.js';
+
 export default {
     template: `
         <main class="page-packs">
@@ -50,9 +52,13 @@ export default {
                                                 <input
                                                     type="checkbox"
                                                     :checked="isComplete(tier.name, pack.name, level)"
+                                                    :disabled="recordPercent(level) >= 100"
                                                     @change="toggleLevel(tier.name, pack.name, level)"
                                                 >
                                                 <span>{{ level.name }}</span>
+                                                <span v-if="recordPercent(level)" class="level-record">
+                                                    {{ recordPercent(level) }}% record
+                                                </span>
                                             </label>
                                         </li>
                                     </ul>
@@ -125,7 +131,11 @@ export default {
                                         if (!level || typeof level.name !== 'string') {
                                             throw new Error(`Level "${reference}" has an invalid format.`);
                                         }
-                                        return { id, name: level.name };
+                                        return {
+                                            id,
+                                            name: level.name,
+                                            records: Array.isArray(level.records) ? level.records : [],
+                                        };
                                     }),
                                 ),
                             };
@@ -167,10 +177,28 @@ export default {
             this.openPackKey = this.openPackKey === key ? '' : key;
         },
         levelKey(tierName, packName, level) {
-            return JSON.stringify([tierName, packName, level]);
+            const account = store.user ? store.user.username.toLowerCase() : 'guest';
+            return JSON.stringify([account, tierName, packName, level]);
         },
         isComplete(tierName, packName, level) {
-            return this.completed[this.levelKey(tierName, packName, level.id)] === true;
+            return (
+                this.recordPercent(level) >= 100 ||
+                this.completed[this.levelKey(tierName, packName, level.id)] === true
+            );
+        },
+        recordPercent(level) {
+            const username = store.user?.username.toLowerCase();
+            if (!username) return 0;
+
+            return level.records.reduce((highest, record) => {
+                if (
+                    typeof record.user === 'string' &&
+                    record.user.toLowerCase() === username
+                ) {
+                    return Math.max(highest, Number(record.percent) || 0);
+                }
+                return highest;
+            }, 0);
         },
         completedCount(tierName, pack) {
             return pack.levels.filter((level) => this.isComplete(tierName, pack.name, level)).length;
@@ -181,7 +209,7 @@ export default {
                 : 0;
         },
         toggleLevel(tierName, packName, level) {
-            if (this.progressError) return;
+            if (this.progressError || this.recordPercent(level) >= 100) return;
 
             const key = this.levelKey(tierName, packName, level.id);
             const previousValue = this.completed[key] === true;

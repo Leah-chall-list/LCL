@@ -3,3 +3,7 @@
 deno.json
 
 node_modules/
+.runtime/
+.env
+.env.*
+!.env.example

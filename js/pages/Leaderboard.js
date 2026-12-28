@@ -11,6 +11,7 @@ export default {
         leaderboard: [],
         loading: true,
         selected: 0,
+        profileUser: '',
         err: [],
     }),
     template: `
@@ -28,7 +29,7 @@ export default {
                     <table class="board">
                         <tr v-for="(ientry, i) in leaderboard">
                             <td class="user" :class="{ 'active': selected == i }">
-                                <button @click="selected = i" :class="{ 'top-three': i < 3 }">
+                            <button @click="selectEntry(i)" :class="{ 'top-three': i < 3 }">
                                     <span class="rank type-label-lg">#{{ i + 1 }}</span>
                                     <span class="user-name type-label-lg">{{ ientry.user }}</span>
                                     <span class="total type-label-lg">{{ localize(ientry.total) }}</span>
@@ -41,7 +42,7 @@ export default {
                     <div class="player">
                         <div class="player-header">
                             <div>
-                                <p class="player-rank">#{{ selected + 1 }}</p>
+                                <p class="player-rank">{{ profileRank }}</p>
                                 <h1>{{ entry.user }}</h1>
                             </div>
                             <div class="player-total">
@@ -49,6 +50,9 @@ export default {
                                 <strong>{{ localize(entry.total) }}</strong>
                             </div>
                         </div>
+                        <p v-if="profileIsEmpty" class="profile-empty">
+                            No records have been submitted for this name yet.
+                        </p>
                         <section class="achievement-section" v-if="entry.verified.length > 0">
                             <div class="achievement-heading">
                                 <h2>Verified</h2>
@@ -101,17 +105,68 @@ export default {
     `,
     computed: {
         entry() {
-            return this.leaderboard[this.selected];
+            if (this.profileUser) {
+                return this.leaderboard.find(
+                    (item) => item.user.toLowerCase() === this.profileUser.toLowerCase(),
+                ) || emptyEntry(this.profileUser);
+            }
+            return this.leaderboard[this.selected] || emptyEntry('');
+        },
+        profileRank() {
+            const index = this.leaderboard.findIndex(
+                (item) => item.user.toLowerCase() === this.entry.user.toLowerCase(),
+            );
+            return index === -1 ? 'Unranked' : `#${index + 1}`;
+        },
+        profileIsEmpty() {
+            return (
+                this.entry.verified.length === 0 &&
+                this.entry.completed.length === 0 &&
+                this.entry.progressed.length === 0
+            );
+        },
+    },
+    watch: {
+        '$route.query.user'() {
+            this.syncRouteProfile();
         },
     },
     async mounted() {
         const [leaderboard, err] = await fetchLeaderboard();
-        this.leaderboard = leaderboard;
+        this.leaderboard = leaderboard || [];
         this.err = err;
-        // Hide loading spinner
+        this.syncRouteProfile();
         this.loading = false;
     },
     methods: {
         localize,
+        syncRouteProfile() {
+            const queryUser = this.$route.query.user;
+            this.profileUser = typeof queryUser === 'string' ? queryUser : '';
+            if (this.profileUser) {
+                this.selected = this.leaderboard.findIndex(
+                    (item) => item.user.toLowerCase() === this.profileUser.toLowerCase(),
+                );
+            } else if (this.selected < 0 || this.selected >= this.leaderboard.length) {
+                this.selected = 0;
+            }
+        },
+        selectEntry(index) {
+            this.selected = index;
+            this.profileUser = '';
+            if (this.$route.query.user) {
+                this.$router.replace({ path: '/leaderboard' });
+            }
+        },
     },
 };
+
+function emptyEntry(user) {
+    return {
+        user,
+        total: 0,
+        verified: [],
+        completed: [],
+        progressed: [],
+    };
+}

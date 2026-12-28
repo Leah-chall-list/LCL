@@ -1,14 +1,11 @@
 import routes from './routes.js';
+import AuthModal from './components/AuthModal.js';
+import { store } from './store.js';
 
-export const store = Vue.reactive({
-    dark: JSON.parse(localStorage.getItem('dark')) || false,
-    toggleDark() {
-        this.dark = !this.dark;
-        localStorage.setItem('dark', JSON.stringify(this.dark));
-    },
-});
+export { store };
 
 const app = Vue.createApp({
+    components: { AuthModal },
     data: () => ({ store }),
 });
 const router = VueRouter.createRouter({
@@ -19,3 +16,4 @@ const router = VueRouter.createRouter({
 app.use(router);
 
 app.mount('#app');
+store.refreshUser();

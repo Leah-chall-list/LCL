@@ -1,0 +1,19 @@
+{
+    "name": "leah-challenge-list",
+    "version": "2.0.0",
+    "private": true,
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "start": "node -r dotenv/config server.js",
+        "dev": "node -r dotenv/config --watch server.js",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "better-sqlite3": "^12.2.0",
+        "dotenv": "^16.4.7",
+        "express": "^5.1.0",
+        "nodemailer": "^11.4.1"
+    }
+}

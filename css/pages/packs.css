@@ -151,6 +151,14 @@
     accent-color: var(--tier-color);
 }
 
+.page-packs .level-record {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--tier-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
 .page-packs .level-empty {
     padding: 0.25rem 0;
     color: var(--color-on-background);
