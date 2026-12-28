@@ -250,9 +250,9 @@
         min-height: 104px;
     }
     .page-list .list .level button .list-thumbnail {
-        width: 140px;
-        height: 78.75px;
-        flex-basis: 140px;
+        width: 100px;
+        height: 56.25px;
+        flex-basis: 100px;
     }
 }
 
@@ -265,5 +265,17 @@
         width: 100px;
         height: 56.25px;
         flex-basis: 100px;
+    }
+}
+
+@media screen and (max-width: 1366px) {
+    main.page-list {
+        grid-template-columns: 275px minmax(0, 1fr) 275px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    main.page-list {
+        grid-template-columns: 210px minmax(0, 1fr);
     }
 }
