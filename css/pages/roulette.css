@@ -121,10 +121,14 @@
 .page-roulette .levels .level .meta p:first-child {
     color: var(--color-primary);
     font-weight: 700;
+    position: relative;
+    top: -0.25rem;
 }
 .page-roulette .levels .level .meta .completed-percent {
     color: #00a844;
     font-weight: 700;
+    position: relative;
+    top: 0.25rem;
 }
 .page-roulette .levels .level .meta .failed-percent {
     color: var(--color-error);
