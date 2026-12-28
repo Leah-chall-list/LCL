@@ -1,26 +1,32 @@
 :root {
-    --color-background: white;
-    --color-on-background: black;
-    --color-background-hover: #eee;
-    --color-on-background-hover: black;
-    --color-primary: #FFC0CB;
-    --color-on-primary: white;
+    --color-background: #f4f5f7;
+    --color-on-background: #17171a;
+    --color-background-hover: #eceef2;
+    --color-on-background-hover: #17171a;
+    --color-surface: #ffffff;
+    --color-surface-border: #e4e6eb;
+    --color-primary: #e75480;
+    --color-primary-soft: #fdeaf0;
+    --color-on-primary: #ffffff;
     --color-error: #de0000;
-    --color-on-error: white;
+    --color-on-error: #ffffff;
 }
 
 main.dark,
 header.dark {
     color-scheme: dark;
-    --color-background: #1c1b1f;
-    --color-on-background: white;
-    --color-background-hover: #27262c;
-    --color-on-background-hover: white;
-    --color-primary: #e75480;
+    --color-background: #111217;
+    --color-on-background: #f7f7fa;
+    --color-background-hover: #292b33;
+    --color-on-background-hover: #ffffff;
+    --color-surface: #1a1b22;
+    --color-surface-border: #30313a;
+    --color-primary: #f06491;
+    --color-primary-soft: rgba(240, 100, 145, 0.14);
     --color-primary-disabled: #1f213c;
-    --color-on-primary: white;
+    --color-on-primary: #ffffff;
     --color-error: #de0000;
-    --color-on-error: white;
+    --color-on-error: #ffffff;
 }
 
 html,
@@ -32,6 +38,8 @@ body {
     display: flex;
     flex-direction: column;
     margin: 0;
+    background: var(--color-background);
+    color: var(--color-on-background);
 }
 
 header,
@@ -39,32 +47,34 @@ main {
     background-color: var(--color-background);
     color: var(--color-on-background);
     display: grid;
-    grid-template-columns: minmax(16rem, 1fr) minmax(16rem, 2fr) minmax(
-            16em,
-            1fr
-        );
-    column-gap: 2rem;
+    grid-template-columns: 230px minmax(420px, 760px) 300px;
+    justify-content: center;
+    column-gap: 1.25rem;
 }
 
 header {
     display: flex;
-    padding-inline: calc(25vw - 10rem);
-    height: 4rem;
+    padding-inline: max(1.25rem, calc((100vw - 1310px) / 2));
+    height: 4.5rem;
+    flex-shrink: 0;
     background-color: var(--color-primary);
     color: var(--color-on-primary);
-}
-@media screen and (min-width: 1366px) {
-    header {
-        display: grid;
-        padding-inline: 0;
-    }
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
 }
 header .logo {
     justify-self: end;
     align-self: center;
     display: flex;
-    align-items: flex-end;
-    gap: 1rem;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-right: 2.5rem;
+}
+header .logo h2 {
+    letter-spacing: -1.5px;
+}
+header .logo p {
+    opacity: 0.72;
+    font-size: 13px;
 }
 header .nav {
     flex: 1;
@@ -75,10 +85,44 @@ main {
     flex: 1;
     display: grid;
     grid-template-rows: minmax(0, 1fr);
-    column-gap: 2rem;
+    column-gap: 1.25rem;
+    padding: 1.25rem;
 }
 main > div {
     overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+@media screen and (max-width: 1180px) {
+    header,
+    main {
+        grid-template-columns: 210px minmax(400px, 1fr) 280px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    body {
+        height: auto;
+    }
+    header {
+        height: auto;
+        min-height: 4.5rem;
+        padding-inline: 1rem;
+    }
+    header .logo {
+        margin-right: 1.25rem;
+    }
+    main {
+        height: auto;
+        grid-template-columns: 210px minmax(0, 1fr);
+        overflow: visible;
+    }
+    main > div {
+        overflow: visible;
+    }
+    main .meta-container {
+        display: none;
+    }
 }
 
 .spinner {
