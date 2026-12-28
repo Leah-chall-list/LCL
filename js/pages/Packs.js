@@ -1,0 +1,183 @@
+export default {
+    template: `
+        <main class="page-packs">
+            <div class="packs-content">
+                <header class="packs-header">
+                    <h1>Packs</h1>
+                    <label class="packs-search">
+                        <span class="visually-hidden">Search packs and levels</span>
+                        <input
+                            type="search"
+                            v-model="search"
+                            placeholder="Search packs or levels"
+                        >
+                    </label>
+                </header>
+                <p v-if="loadError" class="packs-message packs-error" role="alert">{{ loadError }}</p>
+                <p v-else-if="loading" class="packs-message">Loading packs…</p>
+                <template v-else>
+                    <p v-if="progressError" class="packs-message packs-error" role="alert">{{ progressError }}</p>
+                    <div v-if="filteredTiers.length" class="packs-grid">
+                        <section
+                            v-for="tier in filteredTiers"
+                            :key="tier.name"
+                            class="tier"
+                            :style="{ '--tier-color': tier.color }"
+                        >
+                            <h2 class="tier-title">{{ tier.name }} Tier</h2>
+                            <ul class="pack-list">
+                                <li v-for="pack in tier.packs" :key="pack.name" class="pack">
+                                    <button
+                                        class="pack-toggle"
+                                        type="button"
+                                        :aria-expanded="isOpen(tier.name, pack.name)"
+                                        @click="togglePack(tier.name, pack.name)"
+                                    >
+                                        <span class="pack-name">{{ pack.name }}</span>
+                                        <span class="pack-count">
+                                            {{ pack.levels.length ? completedCount(tier.name, pack) + '/' + pack.levels.length : 'No levels' }}
+                                        </span>
+                                        <span class="pack-progress" aria-hidden="true">
+                                            <span :style="{ width: progressPercent(tier.name, pack) + '%' }"></span>
+                                        </span>
+                                    </button>
+                                    <ul v-if="isOpen(tier.name, pack.name)" class="level-list">
+                                        <li v-if="!pack.levels.length" class="level-empty">
+                                            Add this pack’s levels in <code>data/packs.json</code>.
+                                        </li>
+                                        <li v-for="level in pack.levels" :key="level" class="level-item">
+                                            <label>
+                                                <input
+                                                    type="checkbox"
+                                                    :checked="isComplete(tier.name, pack.name, level)"
+                                                    @change="toggleLevel(tier.name, pack.name, level)"
+                                                >
+                                                <span>{{ level }}</span>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                    <p v-else class="packs-message">
+                        {{ search ? 'No packs or levels match your search.' : 'No packs have been added yet. Add tiers and packs in data/packs.json.' }}
+                    </p>
+                </template>
+            </div>
+        </main>
+    `,
+    data: () => ({
+        tiers: [],
+        loading: true,
+        loadError: '',
+        progressError: '',
+        search: '',
+        openPackKey: '',
+        completed: {},
+    }),
+    computed: {
+        filteredTiers() {
+            const query = this.search.trim().toLowerCase();
+            if (!query) return this.tiers;
+
+            return this.tiers
+                .map((tier) => ({
+                    ...tier,
+                    packs: tier.packs.filter((pack) =>
+                        pack.name.toLowerCase().includes(query) ||
+                        pack.levels.some((level) => level.toLowerCase().includes(query)),
+                    ),
+                }))
+                .filter((tier) => tier.packs.length > 0);
+        },
+    },
+    async mounted() {
+        try {
+            const response = await fetch('/data/packs.json');
+            if (!response.ok) {
+                throw new Error(`Packs could not be loaded (HTTP ${response.status}).`);
+            }
+            const config = await response.json();
+            if (!Array.isArray(config.tiers) || !config.tiers.every(isValidTier)) {
+                throw new Error('Packs could not be loaded: check the format of data/packs.json.');
+            }
+            this.tiers = config.tiers;
+        } catch (error) {
+            this.loadError = error.message || 'Packs could not be loaded.';
+        }
+
+        try {
+            const savedProgress = localStorage.getItem('packs-progress');
+            if (savedProgress) {
+                const parsedProgress = JSON.parse(savedProgress);
+                if (parsedProgress && typeof parsedProgress === 'object' && !Array.isArray(parsedProgress)) {
+                    this.completed = Object.fromEntries(
+                        Object.entries(parsedProgress).filter(([, value]) => typeof value === 'boolean'),
+                    );
+                } else {
+                    throw new Error('Saved pack progress has an invalid format.');
+                }
+            }
+        } catch (error) {
+            this.progressError = `${error.message || 'Saved pack progress could not be loaded.'} Progress will not be saved until this is fixed.`;
+        }
+
+        this.loading = false;
+    },
+    methods: {
+        packKey(tierName, packName) {
+            return `${tierName}/${packName}`;
+        },
+        isOpen(tierName, packName) {
+            return this.openPackKey === this.packKey(tierName, packName);
+        },
+        togglePack(tierName, packName) {
+            const key = this.packKey(tierName, packName);
+            this.openPackKey = this.openPackKey === key ? '' : key;
+        },
+        levelKey(tierName, packName, level) {
+            return JSON.stringify([tierName, packName, level]);
+        },
+        isComplete(tierName, packName, level) {
+            return this.completed[this.levelKey(tierName, packName, level)] === true;
+        },
+        completedCount(tierName, pack) {
+            return pack.levels.filter((level) => this.isComplete(tierName, pack.name, level)).length;
+        },
+        progressPercent(tierName, pack) {
+            return pack.levels.length
+                ? (this.completedCount(tierName, pack) / pack.levels.length) * 100
+                : 0;
+        },
+        toggleLevel(tierName, packName, level) {
+            if (this.progressError) return;
+
+            const key = this.levelKey(tierName, packName, level);
+            const previousValue = this.completed[key] === true;
+            this.completed[key] = !previousValue;
+            try {
+                localStorage.setItem('packs-progress', JSON.stringify(this.completed));
+            } catch (error) {
+                this.completed[key] = previousValue;
+                this.progressError = `${error.message || 'Pack progress could not be saved.'} Check your browser storage settings.`;
+            }
+        },
+    },
+};
+
+function isValidTier(tier) {
+    return (
+        tier &&
+        typeof tier.name === 'string' &&
+        typeof tier.color === 'string' &&
+        Array.isArray(tier.packs) &&
+        tier.packs.every(
+            (pack) =>
+                pack &&
+                typeof pack.name === 'string' &&
+                Array.isArray(pack.levels) &&
+                pack.levels.every((level) => typeof level === 'string'),
+        )
+    );
+}

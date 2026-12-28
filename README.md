@@ -32,6 +32,13 @@ How do I add records to the list?
   records, you can add the code `mobile: true` within the braces. Make sure there are no
   excess or missing commas, or the website might not load properly.
 
+How do I customize the Packs tab?
+
+- Edit `data/packs.json`. Add or remove tiers in `tiers`, set each tier's `name` and
+  header `color`, then add packs with a `name` and a `levels` array of level names.
+- Example: `{ "name": "My Pack", "levels": ["First Level", "Second Level"] }`.
+- Completed levels are saved in the visitor's browser and are not part of the JSON file.
+
 What are some common reasons for the website not loading?
 
 - The most common cause is missing commas and inverted commas, or extra commas at the end of
