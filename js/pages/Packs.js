@@ -43,7 +43,7 @@ export default {
                                     </button>
                                     <ul v-if="isOpen(tier.name, pack.name)" class="level-list">
                                         <li v-if="!pack.levels.length" class="level-empty">
-                                            Add this pack’s levels in <code>data/packs.json</code>.
+                                            Add this pack’s levels in its JSON file under <code>data/packs/</code>.
                                         </li>
                                         <li v-for="level in pack.levels" :key="level" class="level-item">
                                             <label>
@@ -61,7 +61,7 @@ export default {
                         </section>
                     </div>
                     <p v-else class="packs-message">
-                        {{ search ? 'No packs or levels match your search.' : 'No packs have been added yet. Add tiers and packs in data/packs.json.' }}
+                        {{ search ? 'No packs or levels match your search.' : 'No packs have been added yet. Add a pack file and list it in data/packs/_list.json.' }}
                     </p>
                 </template>
             </div>
@@ -94,15 +94,36 @@ export default {
     },
     async mounted() {
         try {
-            const response = await fetch('/data/packs.json');
+            const response = await fetch('/data/packs/_list.json');
             if (!response.ok) {
-                throw new Error(`Packs could not be loaded (HTTP ${response.status}).`);
+                throw new Error(`Pack index could not be loaded (HTTP ${response.status}).`);
             }
-            const config = await response.json();
-            if (!Array.isArray(config.tiers) || !config.tiers.every(isValidTier)) {
-                throw new Error('Packs could not be loaded: check the format of data/packs.json.');
+            const index = await response.json();
+            if (!Array.isArray(index.tiers) || !index.tiers.every(isValidTier)) {
+                throw new Error('Packs could not be loaded: check the format of data/packs/_list.json.');
             }
-            this.tiers = config.tiers;
+            this.tiers = await Promise.all(
+                index.tiers.map(async (tier) => ({
+                    name: tier.name,
+                    color: tier.color,
+                    packs: await Promise.all(
+                        tier.packs.map(async (file) => {
+                            const packResponse = await fetch(`/data/packs/${file}.json`);
+                            if (!packResponse.ok) {
+                                throw new Error(`Pack "${file}" could not be loaded (HTTP ${packResponse.status}).`);
+                            }
+                            const pack = await packResponse.json();
+                            if (!isValidPack(pack)) {
+                                throw new Error(`Pack "${file}" has an invalid format.`);
+                            }
+                            return {
+                                name: pack.Name,
+                                levels: pack.Levels,
+                            };
+                        }),
+                    ),
+                })),
+            );
         } catch (error) {
             this.loadError = error.message || 'Packs could not be loaded.';
         }
@@ -172,12 +193,15 @@ function isValidTier(tier) {
         typeof tier.name === 'string' &&
         typeof tier.color === 'string' &&
         Array.isArray(tier.packs) &&
-        tier.packs.every(
-            (pack) =>
-                pack &&
-                typeof pack.name === 'string' &&
-                Array.isArray(pack.levels) &&
-                pack.levels.every((level) => typeof level === 'string'),
-        )
+        tier.packs.every((file) => typeof file === 'string' && /^[a-z0-9-]+$/.test(file))
+    );
+}
+
+function isValidPack(pack) {
+    return (
+        pack &&
+        typeof pack.Name === 'string' &&
+        Array.isArray(pack.Levels) &&
+        pack.Levels.every((level) => typeof level === 'string')
     );
 }

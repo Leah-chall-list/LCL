@@ -34,9 +34,11 @@ How do I add records to the list?
 
 How do I customize the Packs tab?
 
-- Edit `data/packs.json`. Add or remove tiers in `tiers`, set each tier's `name` and
-  header `color`, then add packs with a `name` and a `levels` array of level names.
-- Example: `{ "name": "My Pack", "levels": ["First Level", "Second Level"] }`.
+- Each pack has its own JSON file in `data/packs/`, with a `Name` and a `Levels` array.
+  For example: `{ "Name": "My Pack", "Levels": ["First Level", "Second Level"] }`.
+- Add the pack file's name (without `.json`) to the right tier's `packs` array in
+  `data/packs/_list.json`. Set each tier's `name` and header `color` there too.
+- `_list.json` is just the tier index; it is not displayed as a pack.
 - Completed levels are saved in the visitor's browser and are not part of the JSON file.
 
 What are some common reasons for the website not loading?
