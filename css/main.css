@@ -93,9 +93,14 @@ main > div {
     scrollbar-width: thin;
 }
 
-@media screen and (max-width: 1180px) {
-    header,
+@media screen and (max-width: 1366px) {
     main {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+
+@media screen and (max-width: 1180px) {
+    header {
         grid-template-columns: 260px minmax(400px, 1fr) 280px;
     }
 }

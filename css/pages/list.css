@@ -12,7 +12,7 @@
 }
 
 .page-list .list {
-    table-layout: auto;
+    table-layout: fixed;
     width: 100%;
     background: transparent;
     border: 0;
@@ -21,7 +21,7 @@
 }
 .page-list .list .rank {
     text-align: end;
-    width: 2.5rem;
+    width: 3rem;
     padding: 0.25rem 0.5rem 0.25rem 0;
     vertical-align: middle;
 }
@@ -245,14 +245,25 @@
     text-decoration: underline;
 }
 
+@media screen and (max-width: 1366px) {
+    .page-list .list .level button {
+        min-height: 104px;
+    }
+    .page-list .list .level button .list-thumbnail {
+        width: 140px;
+        height: 78.75px;
+        flex-basis: 140px;
+    }
+}
+
 @media screen and (max-width: 1180px) {
     .page-list .list .level button {
         min-height: 88px;
         padding: 0.5rem;
     }
     .page-list .list .level button .list-thumbnail {
-        width: 124px;
-        height: 69.75px;
-        flex-basis: 124px;
+        width: 100px;
+        height: 56.25px;
+        flex-basis: 100px;
     }
 }
