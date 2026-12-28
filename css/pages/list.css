@@ -14,34 +14,49 @@
 .page-list .list {
     table-layout: auto;
     width: 100%;
-    background: var(--color-surface);
-    border: 1px solid var(--color-surface-border);
-    border-radius: 0.75rem;
-    padding: 0.5rem;
-    box-shadow: 0 8px 24px rgba(20, 20, 30, 0.05);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
 }
 .page-list .list .rank {
     text-align: end;
-    width: 3.25rem;
-    padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+    width: 2.5rem;
+    padding: 0.25rem 0.5rem 0.25rem 0;
+    vertical-align: middle;
 }
 .page-list .list .level {
     width: 100%;
-    padding: 0.25rem 0.25rem 0.25rem 0;
+    padding: 0.25rem 0;
 }
 .page-list .list .level button {
-    background-color: transparent;
+    background-color: var(--color-surface);
     color: var(--color-on-background);
-    border: none;
-    border-radius: 0.55rem;
+    border: 1px solid var(--color-surface-border);
+    border-radius: 0.65rem;
     width: 100%;
-    min-height: 44px;
-    padding: 0.65rem 0.75rem;
-    text-align: start;
+    min-height: 78px;
+    padding: 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: left;
     word-break: normal;
     overflow-wrap: anywhere;
     cursor: pointer;
     transition: background-color 120ms ease, color 120ms ease, transform 120ms ease;
+}
+.page-list .list .level button .list-thumbnail {
+    width: 112px;
+    aspect-ratio: 16 / 9;
+    flex: 0 0 112px;
+    object-fit: cover;
+    border-radius: 0.45rem;
+    background: var(--color-background-hover);
+}
+.page-list .list .level button .list-level-name {
+    min-width: 0;
+    line-height: 1.25;
 }
 .page-list .list .level.error button {
     color: var(--color-error);

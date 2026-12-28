@@ -1,5 +1,5 @@
 import { store } from "../main.js";
-import { embed } from "../util.js";
+import { embed, getThumbnailFromId, getYoutubeIdFromUrl } from "../util.js";
 import { score } from "../score.js";
 import { fetchEditors, fetchList } from "../content.js";
 
@@ -30,7 +30,14 @@ export default {
                         </td>
                         <td class="level" :class="{ 'active': selected == i, 'error': !level }">
                             <button @click="selected = i">
-                                <span class="type-label-lg">{{ level?.name || \`Error (\${err}.json)\` }}</span>
+                                <img
+                                    v-if="level"
+                                    class="list-thumbnail"
+                                    :src="thumbnail(level)"
+                                    :alt=""
+                                    loading="lazy"
+                                >
+                                <span class="list-level-name type-label-lg">{{ level?.name || \`Error (\${err}.json)\` }}</span>
                             </button>
                         </td>
                     </tr>
@@ -182,5 +189,10 @@ export default {
     methods: {
         embed,
         score,
+        thumbnail(level) {
+            const video = level.showcase || level.verification;
+            const id = getYoutubeIdFromUrl(video);
+            return id ? getThumbnailFromId(id) : "";
+        },
     },
 };
