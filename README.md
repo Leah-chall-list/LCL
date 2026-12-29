@@ -61,6 +61,21 @@ How do I run the site with accounts?
 - Profiles use the account name to match users in level record JSON. A matching 100% record
   automatically marks that level complete in Packs; manual pack checks remain browser-local.
 
+How do I host the frontend on Cloudflare Pages with the account server elsewhere?
+
+- Keep the Express server running on its existing Node.js host. Cloudflare Pages serves the
+  frontend; it does not run `server.js`.
+- Deploy this repository as a Pages project with the repository root as the project root and
+  `.` as the build output directory. No build command is needed for the current static frontend.
+- In the Pages project settings, add a `BACKEND_URL` variable containing only the HTTPS origin of
+  the account server, for example `https://accounts.example.com` (no path).
+- The Pages Function at `functions/api/[[path]].js` forwards `/api/*` requests to that origin.
+  It validates the browser origin before forwarding so the account server's same-origin check
+  remains enabled.
+- Set `APP_URL` on the account server to the public frontend URL so email verification and password
+  reset links return to the Pages site. Keep the backend's production HTTPS and email settings
+  configured as described above.
+
 What are some common reasons for the website not loading?
 
 - The most common cause is missing commas and inverted commas, or extra commas at the end of
