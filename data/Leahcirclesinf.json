@@ -9,5 +9,34 @@
     "password": "Not Copyable",
     "records": [
     ],
-    "positionHistory": []
+    "positionHistory": [
+        {
+            "date": "2026-8-5",
+            "change": "-",
+            "newPosition": 10,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2026-2-1",
+            "change": "↑ 1",
+            "newPosition": 9,
+            "reason": "Moved above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 1",
+            "newPosition": 10,
+            "reason": "God's word was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 11,
+            "reason": "Sunburnt was added above",
+            "type": "moved"
+        }
+    ]
 }
