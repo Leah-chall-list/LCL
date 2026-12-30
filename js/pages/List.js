@@ -101,7 +101,8 @@ export default {
                                         'position-history-added': entry.type === 'added',
                                         'position-history-legacy': entry.type === 'legacy',
                                         'position-history-returned': entry.type === 'returned',
-                                        'position-history-moved': entry.type === 'moved'
+                                        'position-history-moved': entry.type === 'moved' && !entry.change.startsWith('↑'),
+                                        'position-history-moved-up': entry.type === 'moved' && entry.change.startsWith('↑')
                                     }">
                                         <td>{{ entry.date }}</td>
                                         <td>{{ entry.change }}</td>

@@ -42,6 +42,8 @@ How do I edit a level's position history?
 - Entries display in the order they appear in the array. An optional `type` can be
   `"added"`, `"legacy"`, `"returned"`, or `"moved"` to color the row. Omit it for the
   default row style.
+- For movement rows, keep `type` as `"moved"` and use `"↑ 1"` or `"↓ 1"` in `change`;
+  upward moves display green and downward moves display red.
 - Save and deploy the level file to publish your changes. The `sunburnt.json` and
   `godword.json` files demonstrate the format.
 
