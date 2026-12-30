@@ -15,5 +15,76 @@
             "fps": 240
         }
     ],
-    "positionHistory": []
+    "positionHistory": [
+        {
+            "date": "2025-8-29",
+            "change": "-",
+            "newPosition": 1,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2025-12-4",
+            "change": "↓ 1",
+            "newPosition": 2,
+            "reason": "Bee hunter was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-2-13",
+            "change": "↓ 1",
+            "newPosition": 3,
+            "reason": "FWC B was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-3-20",
+            "change": "↓ 1",
+            "newPosition": 3,
+            "reason": "Adopt me was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-4-5",
+            "change": "↓ 1",
+            "newPosition": 4,
+            "reason": "Cotton candy was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-5-26",
+            "change": "↓ 1",
+            "newPosition": 5,
+            "reason": "Solice was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-6-28",
+            "change": "↓ 1",
+            "newPosition": 6,
+            "reason": "Cube challenge was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-7-11",
+            "change": "↓ 1",
+            "newPosition": 7,
+            "reason": "NRC was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 4",
+            "newPosition": 11,
+            "reason": "God's word was added above and placed below leah circles infinity",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 12,
+            "reason": "Sunburnt was added above",
+            "type": "moved"
+        }
+    ]
 }
