@@ -39,16 +39,23 @@
             "type": "moved"
         },
         {
-            "date": "2026-12-14",
+            "date": "2026-7-11",
             "change": "↓ 1",
             "newPosition": 3,
+            "reason": "NRC was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 1",
+            "newPosition": 4,
             "reason": "God's word was added to list",
             "type": "moved"
         },       
         {
             "date": "2026-12-18",
             "change": "↓ 1",
-            "newPosition": 4,
+            "newPosition": 5,
             "reason": "Sunburnt was added to list",
             "type": "moved"
         }
