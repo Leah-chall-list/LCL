@@ -8,5 +8,77 @@
     "percentToQualify": 48,
     "password": "Not Copyable",
     "records": [              
+    ],
+    "positionHistory": [
+        {
+            "date": "2026-1-24",
+            "change": "-",
+            "newPosition": 7,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2026-2-1",
+            "change": "↓ 1",
+            "newPosition": 8,
+            "reason": "Spcirkles was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-2-13",
+            "change": "↓ 1",
+            "newPosition": 9,
+            "reason": "FWC B was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-2-25",
+            "change": "↑ 3",
+            "newPosition": 6,
+            "reason": "CBF revaluation",
+            "type": "moved"
+        },
+        {
+            "date": "2026-3-20",
+            "change": "↓ 1",
+            "newPosition": 7,
+            "reason": "Adopt me was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-4-5",
+            "change": "↓ 1",
+            "newPosition": 8,
+            "reason": "Cotton candy was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-5-26",
+            "change": "-",
+            "newPosition": 8,
+            "reason": "Confusion with the revaluation of 2 different levels placed near this level at the time but sunburnt added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 1",
+            "newPosition": 9,
+            "reason": "God's word was added to above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 10,
+            "reason": "Sunburnt was added to above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-29",
+            "change": "↑ 2",
+            "newPosition": 8,
+            "reason": "Revaluation",
+            "type": "moved"
+        }
     ]
 }

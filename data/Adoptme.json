@@ -8,5 +8,49 @@
     "percentToQualify": 39,
     "password": "Not Copyable",
     "records": [
+    ],
+    "positionHistory": [
+        {
+            "date": "2026-3-20",
+            "change": "-",
+            "newPosition": 2,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2026-5-26",
+            "change": "↓ 1",
+            "newPosition": 3,
+            "reason": "Solice was added to list",
+            "type": "moved"
+        },
+        {
+            "date": "2026-7-11",
+            "change": "↓ 1",
+            "newPosition": 4,
+            "reason": "NRC was added to the list",
+            "type": "moved"
+        },       
+        {
+            "date": "2026-11-14",
+            "change": "↓ 1",
+            "newPosition": 5,
+            "reason": "Cube challenge moved above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 1",
+            "newPosition": 6,
+            "reason": "God's word was added to list",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 7,
+            "reason": "Sunburnt was added to list",
+            "type": "moved"
+        }
     ]
 }

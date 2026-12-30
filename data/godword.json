@@ -8,5 +8,21 @@
     "percentToQualify": 46,
     "password": "Not Copyable",
     "records": [
+    ],
+    "positionHistory": [
+        {
+            "date": "2026-12-14",
+            "change": "-",
+            "newPosition": 1,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 2,
+            "reason": "Sunburnt was added above",
+            "type": "moved"
+        }
     ]
 }

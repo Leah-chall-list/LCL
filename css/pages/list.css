@@ -138,8 +138,56 @@
     border: 1px solid var(--color-surface-border);
     border-radius: 0.75rem;
 }
+.page-list .level-container .level .position-history-section {
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-surface-border);
+    border-radius: 0.75rem;
+}
 .page-list .level-container .level .records-section h2 {
     margin-bottom: 0.25rem;
+}
+.page-list .level-container .level .position-history-section h2 {
+    margin-bottom: 0.75rem;
+}
+.page-list .level-container .level .position-history-scroll {
+    overflow-x: auto;
+}
+.page-list .level-container .level .position-history {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    text-align: center;
+}
+.page-list .level-container .level .position-history th {
+    padding: 0.75rem 0.5rem;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+.page-list .level-container .level .position-history td {
+    padding: 0.6rem 0.5rem;
+    font-weight: 700;
+}
+.page-list .level-container .level .position-history tr + tr {
+    border-top: 1px solid var(--color-surface-border);
+}
+.page-list .level-container .level .position-history .position-history-added {
+    background: #716e51;
+    color: #fff;
+}
+.page-list .level-container .level .position-history .position-history-legacy,
+.page-list .level-container .level .position-history .position-history-moved {
+    background: #794d51;
+    color: #fff;
+}
+.page-list .level-container .level .position-history .position-history-returned {
+    background: #3f6046;
+    color: #fff;
+}
+.page-list .level-container .level .position-history-empty {
+    color: var(--color-on-background);
+    opacity: 0.72;
 }
 .page-list .level-container .level .records {
     table-layout: fixed;

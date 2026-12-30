@@ -8,5 +8,70 @@
     "percentToQualify": 33,
     "password": "Not Copyable",
     "records": [
+    ],
+    "positionHistory": [
+        {
+            "date": "2026-2-13",
+            "change": "-",
+            "newPosition": 2,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2026-3-20",
+            "change": "↓ 1",
+            "newPosition": 3,
+            "reason": "Adopt me was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-4-5",
+            "change": "↓ 1",
+            "newPosition": 4,
+            "reason": "Cotton candy was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-5-26",
+            "change": "↓ 1",
+            "newPosition": 5,
+            "reason": "Solice was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-6-28",
+            "change": "↓ 1",
+            "newPosition": 6,
+            "reason": "Cube challenge was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-6-28",
+            "change": "↓ 1",
+            "newPosition": 7,
+            "reason": "NRC was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-6-28",
+            "change": "↑ 1",
+            "newPosition": 6,
+            "reason": "Moved above cotton candy",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 1",
+            "newPosition": 7,
+            "reason": "God's word was added to above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 8,
+            "reason": "Sunburnt was added to above",
+            "type": "moved"
+        }
     ]
 }

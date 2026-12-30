@@ -22,5 +22,56 @@
             "fps": 480
 
         }
+    ],
+    "positionHistory": [
+        {
+            "date": "2026-4-5",
+            "change": "-",
+            "newPosition": 3,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2026-5-26",
+            "change": "↓ 1",
+            "newPosition": 4,
+            "reason": "Solice was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-6-28",
+            "change": "↓ 1",
+            "newPosition": 5,
+            "reason": "Cube challenge was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-7-11",
+            "change": "↓ 1",
+            "newPosition": 6,
+            "reason": "NRC was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-11-14",
+            "change": "↓ 1",
+            "newPosition": 7,
+            "reason": "FWC B was moved above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 1",
+            "newPosition": 8,
+            "reason": "God's word was added to above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 9,
+            "reason": "Sunburnt was added to above",
+            "type": "moved"
+        }
     ]
 }

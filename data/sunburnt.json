@@ -8,5 +8,14 @@
     "percentToQualify": 47,
     "password": "Not Copyable",
     "records": [
+    ],
+    "positionHistory": [
+        {
+            "date": "2026-12-18",
+            "change": "-",
+            "newPosition": 1,
+            "reason": "Added to list",
+            "type": "added"
+        }
     ]
 }

@@ -84,6 +84,35 @@ export default {
                             </tr>
                         </table>
                     </section>
+                    <section class="position-history-section">
+                        <h2>Position history</h2>
+                        <div v-if="positionHistory.length" class="position-history-scroll">
+                            <table class="position-history">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Date</th>
+                                        <th scope="col">Change</th>
+                                        <th scope="col">New Position</th>
+                                        <th scope="col">Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(entry, index) in positionHistory" :key="entry.date + '-' + index" :class="{
+                                        'position-history-added': entry.type === 'added',
+                                        'position-history-legacy': entry.type === 'legacy',
+                                        'position-history-returned': entry.type === 'returned',
+                                        'position-history-moved': entry.type === 'moved'
+                                    }">
+                                        <td>{{ entry.date }}</td>
+                                        <td>{{ entry.change }}</td>
+                                        <td>{{ entry.newPosition }}</td>
+                                        <td>{{ entry.reason }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p v-else class="position-history-empty">No position history available.</p>
+                    </section>
                 </div>
                 <div v-else class="level" style="height: 100%; justify-content: center; align-items: center;">
                     <p>(ノಠ益ಠ)ノ彡┻━┻</p>
@@ -149,6 +178,9 @@ export default {
         level() {
             return this.list[this.selected][0];
         },
+        positionHistory() {
+            return this.level?.positionHistory || [];
+        },
         video() {
             if (!this.level.showcase) {
                 return embed(this.level.verification);
@@ -183,7 +215,6 @@ export default {
                 this.errors.push("Failed to load list editors.");
             }
         }
-
         this.loading = false;
     },
     methods: {

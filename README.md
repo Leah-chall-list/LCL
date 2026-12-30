@@ -32,6 +32,19 @@ How do I add records to the list?
   records, you can add the code `mobile: true` within the braces. Make sure there are no
   excess or missing commas, or the website might not load properly.
 
+How do I edit a level's position history?
+
+- Edit that level's JSON file in `data/` (for example, `data/sunburnt.json`) and add a
+  `positionHistory` array.
+- Each entry has a `date` (`YYYY-MM-DD`), `change`, `newPosition`, and `reason`. The
+  `change`, `newPosition`, and `reason` values are displayed as written; `newPosition`
+  can be a number or text such as `"-"`.
+- Entries display in the order they appear in the array. An optional `type` can be
+  `"added"`, `"legacy"`, `"returned"`, or `"moved"` to color the row. Omit it for the
+  default row style.
+- Save and deploy the level file to publish your changes. The `sunburnt.json` and
+  `godword.json` files demonstrate the format.
+
 How do I customize the Packs tab?
 
 - Each pack has its own JSON file in `data/packs/`, with a `Name` and a `Levels` array

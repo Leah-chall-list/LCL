@@ -8,5 +8,245 @@
     "percentToQualify": 32,
     "password": "Not Copyable",
     "records": [
+    ],
+    "positionHistory": [
+        {
+            "date": "2025-4-12",
+            "change": "-",
+            "newPosition": 3,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2025-4-12",
+            "change": "↓ 1",
+            "newPosition": 4,
+            "reason": "The challenge was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-8-16",
+            "change": "↓ 1",
+            "newPosition": 5,
+            "reason": "Bad apple was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-8-19",
+            "change": "↓ 1",
+            "newPosition": 6,
+            "reason": "WHSHAH was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-8-24",
+            "change": "↓ 1",
+            "newPosition": 7,
+            "reason": "Wandex challenge was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-8-29",
+            "change": "↓ 1",
+            "newPosition": 8,
+            "reason": "Leah circles was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-9-12",
+            "change": "↓ 1",
+            "newPosition": 9,
+            "reason": "Shouju girl a was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-9-15",
+            "change": "↓ 1",
+            "newPosition": 10,
+            "reason": "Flurb v3 was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-9-27",
+            "change": "↓ 1",
+            "newPosition": 11,
+            "reason": "eden was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-9-28",
+            "change": "↓ 1",
+            "newPosition": 12,
+            "reason": "Lee challenge list was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-12-4",
+            "change": "↓ 1",
+            "newPosition": 13,
+            "reason": "beehunter was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-12-14",
+            "change": "↓ 1",
+            "newPosition": 14,
+            "reason": "Six sayven was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2025-12-20",
+            "change": "↓ 2",
+            "newPosition": 16,
+            "reason": "Brain check; Due to the fact this level was added before the discord it's hard to track this one",
+            "type": "moved"
+        },
+        {
+            "date": "2026-1-18",
+            "change": "-",
+            "newPosition": 16,
+            "reason": "Revaulated but unsure where it moved...",
+            "type": "moved"
+        },
+        {
+            "date": "2026-1-24",
+            "change": "↓ 1",
+            "newPosition": 17,
+            "reason": "sr20det was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-2-1",
+            "change": "↓ 1",
+            "newPosition": 18,
+            "reason": "Spcirckles was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-2-13",
+            "change": "↓ 2",
+            "newPosition": 20,
+            "reason": ":3 and aod challenmge was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-2-13",
+            "change": "↓ 1",
+            "newPosition": 21,
+            "reason": "FWC B was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-2-25",
+            "change": "-",
+            "newPosition": 21,
+            "reason": "another brain check; same reason as before it was unsure where it was moved to",
+            "type": "moved"
+        },
+        {
+            "date": "2026-3-14",
+            "change": "↓ 1",
+            "newPosition": 22,
+            "reason": "Jacksonb0612 was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-3-20",
+            "change": "↓ 1",
+            "newPosition": 23,
+            "reason": "Adopt me was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-4-2",
+            "change": "↓ 1",
+            "newPosition": 24,
+            "reason": "Cube challenge was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-4-3",
+            "change": "↓ 1",
+            "newPosition": 25,
+            "reason": "The baobeeh was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-4-5",
+            "change": "↓ 1",
+            "newPosition": 26,
+            "reason": "Cotton candy was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-5-2",
+            "change": "↓ 1",
+            "newPosition": 27,
+            "reason": "Grape soda was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-5-8",
+            "change": "↓ 1",
+            "newPosition": 28,
+            "reason": "Xiao hong shiuu was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-5-26",
+            "change": "↓ 1",
+            "newPosition": 28,
+            "reason": "Solice shiuu was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-6-28",
+            "change": "↓ 1",
+            "newPosition": 28,
+            "reason": "Cube challenge was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-7-11",
+            "change": "↓ 1",
+            "newPosition": 29,
+            "reason": "NRC was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-8-5",
+            "change": "↓ 1",
+            "newPosition": 30,
+            "reason": "Leah circles inf was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-8-5",
+            "change": "↓ 1",
+            "newPosition": 31,
+            "reason": "Strat inf was added above",
+            "type": "moved"
+        },
+        {
+            "date": "2026-8-5",
+            "change": "↓ 1",
+            "newPosition": 32,
+            "reason": "Moved below lenos???????",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 5",
+            "newPosition": 37,
+            "reason": "Yeah idk whats going on wit this level bro, but gods word was added and it's at 38 after sunburnt so i'mma assume it lost a lot of list ranking and went back down to 37!!",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 38,
+            "reason": "Sunburnt was added above",
+            "type": "moved"
+        }
     ]
 }

@@ -22,5 +22,35 @@
             "fps": 480
 
         }
+    ],
+    "positionHistory": [
+        {
+            "date": "2025-12-14",
+            "change": "-",
+            "newPosition": 1,
+            "reason": "Added to list",
+            "type": "added"
+        },
+        {
+            "date": "2026-5-26",
+            "change": "↓ 1",
+            "newPosition": 2,
+            "reason": "Solice was added to list",
+            "type": "moved"
+        },
+        {
+            "date": "2026-12-14",
+            "change": "↓ 1",
+            "newPosition": 3,
+            "reason": "God's word was added to list",
+            "type": "moved"
+        },       
+        {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 4,
+            "reason": "Sunburnt was added to list",
+            "type": "moved"
+        }
     ]
 }
