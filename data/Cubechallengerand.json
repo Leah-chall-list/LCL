@@ -44,6 +44,13 @@
             "newPosition": 6,
             "reason": "Sunburnt was added to list",
             "type": "moved"
+        },
+            {
+            "date": "2026-12-18",
+            "change": "↓ 1",
+            "newPosition": 6,
+            "reason": "Sr20det was moved above",
+            "type": "moved"
         }
     ]
 }

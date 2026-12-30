@@ -80,5 +80,12 @@
             "reason": "Revaluation",
             "type": "moved"
         }
+        {
+            "date": "2026-12-29",
+            "change": "↑ 2",
+            "newPosition": 6,
+            "reason": "Revaluation x2 in the same day LOL",
+            "type": "moved"
+        }
     ]
 }
